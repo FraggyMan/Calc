@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>FraggyMan Calc</title>
+        <meta name="author" content="FraggyMan">
+        <meta name="description" content="Simple calculator made for Web Browsers.">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="assets/icon.png">
+        <style>
+            /* Root and Animations*/
+            :root {
+                color-scheme: dark;
+            }
+            /* Tags */
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            button {
+                background-color: Canvas;
+                border-style: solid;
+                border-width: 1px;
+                font-size: 2em;
+                width: 100px;
+                user-select: none;
+            }
+            button:hover {
+                filter: brightness(0.6);
+            }
+            button:active {
+                filter: brightness(0.4);
+            }
+            header, article {
+                border-bottom-style: solid;
+                border-bottom-color: rgb(31,30,30);
+                padding-bottom: 20px;
+            }
+            footer {
+                text-align: center;
+            }
+            /* IDs */
+            #logo {
+                height: 64px;
+                float: left;
+                margin-right: 10px;
+            }
+            /* Classes */
+        </style>
+    </head>
+    <body>
+        <header>
+            <img id="logo" src="assets/icon.png">
+            <h1>Calc</h1>
+        </header>
+        <article>
+            <div id="display">
+                <h1>
+                    <span style="opacity: 0%;">a</span><span id="equation-display"></span><br>
+                    <span style="opacity: 0%;">a</span><span id="result-display">0</span>
+                </h1>
+            </div>
+            <div id="buttons">
+                <button onclick="addCharacter('(')">(</button>
+                <button onclick="addCharacter(')')">)</button><br>
+                <button onclick="addCharacter('7')">7</button>
+                <button onclick="addCharacter('8')">8</button>
+                <button onclick="addCharacter('9')">9</button>
+                <button onclick="addCharacter('/')">/</button><br>
+                <button onclick="addCharacter('4')">4</button>
+                <button onclick="addCharacter('5')">5</button>
+                <button onclick="addCharacter('6')">6</button>
+                <button onclick="addCharacter('*')">*</button><br>
+                <button onclick="addCharacter('1')">1</button>
+                <button onclick="addCharacter('2')">2</button>
+                <button onclick="addCharacter('3')">3</button>
+                <button onclick="addCharacter('-')">-</button><br>
+                <button onclick="addCharacter('0')">0</button>
+                <button onclick="addCharacter('.')">.</button>
+                <button onclick="removeCharacter()">[X]</button>
+                <button onclick="addCharacter('+')">+</button><br>
+            </div>
+        </article>
+        <footer>
+            <p>FraggyMan Calc ©<span id="year">2026</span></p>
+            <p><a href="https://github.com/FraggyMan">More apps by FraggyMan</a></p>
+        </footer>
+        <div id="scripts">
+            <script id="calculator">
+                let internalEquation = "";
+
+                function calculate() {
+                    const equation = new Function("return " + internalEquation);
+                    const result = equation();
+                    let output = 0
+
+                    if (!result) {
+                        output = 0;
+                    } else {
+                        output = result;
+                    }
+                    document.getElementById("result-display").innerText = "=" + output;
+                }
+
+                function addCharacter(character) {
+                    const display = document.getElementById("equation-display");
+                    display.innerText = display.innerText + character;
+                    internalEquation = internalEquation + character;
+                    calculate();
+                }
+                function removeCharacter() {
+                    const display = document.getElementById("equation-display");
+                    display.innerText = display.innerText.slice(0, -1);
+                    internalEquation = internalEquation.slice(0, -1);
+                    calculate();
+                }
+            </script>
+            <script id="autofill-copyright-year">
+                const datetime = new Date();
+                const copyrightYear = document.getElementById("year");
+                copyrightYear.innerText = datetime.getFullYear();
+            </script>
+        
+        </div>
+    </body>
+</html>
